@@ -1,0 +1,24 @@
+plugins {
+    id 'groovy'
+    id 'java-library'
+    id 'org.apache.grails.gradle.grails-plugin'
+}
+
+dependencies {
+    implementation platform("org.apache.grails:grails-bom:${grailsVersion}")
+
+    api project(':agentspaces-grails')
+    api "ai.badmonkey.agentspaces:agentspaces-connect-core:${agentspacesVersion}"
+    api "ai.badmonkey.agentspaces:agentspaces-discovery:${agentspacesVersion}"
+
+    compileOnly 'org.apache.grails:grails-core'
+    compileOnly 'org.apache.grails:grails-web-boot'
+    compileOnly 'org.apache.grails.data:grails-datamapping-core'
+
+    testImplementation 'org.apache.grails:grails-core'
+    testImplementation 'org.apache.grails:grails-web-boot'
+    testImplementation 'org.apache.grails.data:grails-datamapping-core'
+    testImplementation 'org.spockframework:spock-core'
+    testImplementation "com.tngtech.archunit:archunit-junit5:${archunitVersion}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

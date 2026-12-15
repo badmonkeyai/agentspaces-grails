@@ -1,0 +1,13 @@
+plugins {
+    id 'groovy'
+    id 'java-library'
+}
+
+dependencies {
+    implementation platform("org.apache.grails:grails-bom:${grailsVersion}")
+
+    api project(':agentspaces-grails')
+    api 'org.spockframework:spock-core'
+    api 'org.apache.grails.testing:grails-testing-support-core'
+    api "ai.badmonkey.agentspaces:agentspaces-spring-boot-starter:${agentspacesVersion}"
+}

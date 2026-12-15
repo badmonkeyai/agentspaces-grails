@@ -1,0 +1,31 @@
+pluginManagement {
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    plugins {
+        id 'org.apache.grails.gradle.grails-plugin' version grailsVersion
+        id 'org.apache.grails.gradle.grails-web' version grailsVersion
+        id 'org.apache.grails.gradle.grails-gsp' version grailsVersion
+        id 'org.springframework.boot' version springBootVersion
+    }
+}
+
+rootProject.name = 'agentspaces-grails-root'
+
+include 'plugin'
+include 'testing'
+include 'cli'
+include 'cards'
+include 'cards-examples'
+include 'test-apps:basic'
+include 'test-apps:satellite:records'
+include 'test-apps:satellite:app'
+include 'test-apps:cards'
+
+project(':plugin').name = 'agentspaces-grails'
+project(':testing').name = 'agentspaces-grails-testing'
+project(':cli').name = 'agentspaces-grails-cli'
+project(':cards').name = 'agentspaces-grails-cards'
+project(':cards-examples').name = 'agentspaces-grails-cards-examples'

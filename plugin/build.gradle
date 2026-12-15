@@ -1,0 +1,32 @@
+plugins {
+    id 'groovy'
+    id 'java-library'
+    id 'org.apache.grails.gradle.grails-plugin'
+}
+
+dependencies {
+    implementation platform("org.apache.grails:grails-bom:${grailsVersion}")
+
+    api "ai.badmonkey.agentspaces:agentspaces-spring-boot-starter:${agentspacesVersion}"
+    api "ai.badmonkey.agentspaces:agentspaces-groovy:${agentspacesVersion}"
+
+    compileOnly 'org.apache.grails:grails-core'
+    compileOnly 'org.apache.grails:grails-core-cli'
+    compileOnly 'org.apache.grails:grails-web-boot'
+    compileOnly 'org.apache.grails:grails-gsp'
+    compileOnly 'org.apache.grails.events:grails-events-core'
+    compileOnly 'org.apache.grails.data:grails-datamapping-core'
+    compileOnly 'org.springframework.boot:spring-boot-health'
+    compileOnly 'jakarta.servlet:jakarta.servlet-api'
+
+    testImplementation 'org.apache.grails:grails-core'
+    testImplementation 'org.apache.grails:grails-core-cli'
+    testImplementation 'org.apache.grails:grails-web-boot'
+    testImplementation 'org.apache.grails:grails-gsp'
+    testImplementation 'org.apache.grails.events:grails-events-core'
+    testImplementation 'org.apache.grails.data:grails-datamapping-core'
+    testImplementation 'org.apache.grails.testing:grails-testing-support-core'
+    testImplementation 'org.springframework.boot:spring-boot-health'
+    testImplementation 'org.spockframework:spock-core'
+    testImplementation "com.tngtech.archunit:archunit-junit5:${archunitVersion}"
+}

@@ -1,0 +1,32 @@
+grails:
+  profile: web
+  codegen:
+    defaultPackage: satorders
+  agentspaces:
+    drain-timeout: 5s
+
+dataSource:
+  pooled: true
+  driverClassName: org.h2.Driver
+  username: sa
+  password: ''
+  dbCreate: create-drop
+  url: jdbc:h2:mem:satOrdersDb;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE
+
+hibernate:
+  cache:
+    queries: false
+    use_second_level_cache: false
+    use_query_cache: false
+
+agentspaces:
+  console:
+    enabled: true
+    port: 0
+  groups:
+    - name: orders
+      founding: orders-sat-v1
+      spaces:
+        - name: orders
+        - name: shipments
+        - name: labels

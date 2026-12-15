@@ -1,0 +1,37 @@
+plugins {
+    id 'groovy'
+    id 'org.apache.grails.gradle.grails-web'
+}
+
+dependencies {
+    implementation platform("org.apache.grails:grails-bom:${grailsVersion}")
+
+    implementation project(':agentspaces-grails')
+    implementation 'org.apache.grails:grails-core'
+    implementation 'org.apache.grails:grails-web-boot'
+    implementation 'org.apache.grails:grails-controllers'
+    implementation 'org.apache.grails:grails-url-mappings'
+    implementation 'org.apache.grails:grails-services'
+    implementation 'org.apache.grails:grails-converters'
+    implementation 'org.apache.grails:grails-events'
+    implementation 'org.apache.grails:grails-data-hibernate7'
+    implementation 'org.apache.grails:grails-logging'
+    implementation 'org.springframework.boot:spring-boot-starter-tomcat'
+    runtimeOnly 'com.h2database:h2'
+
+    testImplementation project(':agentspaces-grails-testing')
+    testImplementation 'org.apache.grails:grails-core-cli'
+    testImplementation 'org.spockframework:spock-core'
+    testImplementation 'org.spockframework:spock-spring'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'io.micrometer:micrometer-core'
+    testImplementation "ai.badmonkey.agentspaces:agentspaces-connect-core:${agentspacesVersion}"
+
+    integrationTestImplementation project(':agentspaces-grails-testing')
+    integrationTestImplementation 'org.apache.grails:grails-core-cli'
+    integrationTestImplementation 'org.spockframework:spock-core'
+    integrationTestImplementation 'org.spockframework:spock-spring'
+    integrationTestImplementation 'org.springframework.boot:spring-boot-starter-test'
+    integrationTestImplementation 'io.micrometer:micrometer-core'
+    integrationTestImplementation "ai.badmonkey.agentspaces:agentspaces-connect-core:${agentspacesVersion}"
+}

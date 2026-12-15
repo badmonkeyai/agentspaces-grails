@@ -1,0 +1,41 @@
+grails:
+  profile: web
+  codegen:
+    defaultPackage: cardsapp
+  agentspaces:
+    drain-timeout: 5s
+    cards:
+      stock:
+        warehouses:
+          - east
+          - west
+      rates:
+        required: false
+        carrier-token: SENTINEL_CARRIER_TOKEN_445566
+      clients:
+        - name: stock-on-hand
+        - name: carrier-rates
+        - name: csv-rows
+        - name: sku-classifier
+
+dataSource:
+  pooled: true
+  driverClassName: org.h2.Driver
+  username: sa
+  password: ''
+  dbCreate: create-drop
+  url: jdbc:h2:mem:cardsAppDb;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE
+
+hibernate:
+  cache:
+    queries: false
+    use_second_level_cache: false
+    use_query_cache: false
+
+agentspaces:
+  groups:
+    - name: inventory
+      founding: inventory-cards-v1
+      spaces:
+        - name: data
+        - name: model-requests

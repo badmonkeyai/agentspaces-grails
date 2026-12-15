@@ -1,0 +1,15 @@
+plugins {
+    id 'groovy'
+    id 'java-library'
+}
+
+dependencies {
+    implementation platform("org.apache.grails:grails-bom:${grailsVersion}")
+    implementation project(':agentspaces-grails')
+    implementation 'org.yaml:snakeyaml'
+    compileOnly 'org.apache.grails:grails-core-cli'
+
+    testImplementation 'org.apache.grails:grails-core-cli'
+    testImplementation 'org.spockframework:spock-core'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

@@ -1,0 +1,96 @@
+{
+  "groups": [
+    {
+      "name": "grails.agentspaces",
+      "type": "ai.badmonkey.agentspaces.grails.GrailsAgentSpacesProperties",
+      "sourceType": "ai.badmonkey.agentspaces.grails.GrailsAgentSpacesProperties"
+    },
+    {
+      "name": "grails.agentspaces.agents",
+      "type": "ai.badmonkey.agentspaces.grails.GrailsAgentSpacesProperties$Agents",
+      "sourceType": "ai.badmonkey.agentspaces.grails.GrailsAgentSpacesProperties"
+    },
+    {
+      "name": "grails.agentspaces.reload",
+      "type": "ai.badmonkey.agentspaces.grails.GrailsAgentSpacesProperties$Reload",
+      "sourceType": "ai.badmonkey.agentspaces.grails.GrailsAgentSpacesProperties"
+    },
+    {
+      "name": "grails.agentspaces.scripts",
+      "type": "ai.badmonkey.agentspaces.grails.GrailsAgentSpacesProperties$Scripts",
+      "sourceType": "ai.badmonkey.agentspaces.grails.GrailsAgentSpacesProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "grails.agentspaces.default-group",
+      "type": "java.lang.String",
+      "description": "The group name used by single-argument space(name) calls when multiple groups are configured."
+    },
+    {
+      "name": "grails.agentspaces.agents.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Bind annotated agent and service artefacts in this process.",
+      "defaultValue": true
+    },
+    {
+      "name": "grails.agentspaces.drain-timeout",
+      "type": "java.time.Duration",
+      "description": "Maximum time AgentDrain waits for in-flight reactions to complete during shutdown.",
+      "defaultValue": "10s"
+    },
+    {
+      "name": "grails.agentspaces.events",
+      "type": "java.util.List<ai.badmonkey.agentspaces.grails.GrailsAgentSpacesProperties$EventSubscription>",
+      "description": "Space notification subscriptions bridged into the Grails EventBus."
+    },
+    {
+      "name": "grails.agentspaces.events-enabled",
+      "type": "java.lang.Boolean",
+      "description": "Enable or disable the SpaceEventBridge without removing configured rows.",
+      "defaultValue": true
+    },
+    {
+      "name": "grails.agentspaces.transactional",
+      "type": "java.lang.Boolean",
+      "description": "Apply GORM transactional semantics to agent artefacts by default.",
+      "defaultValue": true
+    },
+    {
+      "name": "grails.agentspaces.reload.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Rebind annotated agent artefacts on class reload in development.",
+      "defaultValue": true
+    },
+    {
+      "name": "grails.agentspaces.dev-defaults",
+      "type": "java.lang.Boolean",
+      "description": "Apply development and test profile/bind defaults when starter keys are unset.",
+      "defaultValue": true
+    },
+    {
+      "name": "grails.agentspaces.required",
+      "type": "java.lang.Boolean",
+      "description": "Report readiness only once the peer has joined its configured groups.",
+      "defaultValue": false
+    },
+    {
+      "name": "grails.agentspaces.blocking-warning",
+      "type": "java.lang.Boolean",
+      "description": "Log a warning when blocking space verbs are called on a servlet request thread.",
+      "defaultValue": true
+    },
+    {
+      "name": "grails.agentspaces.scripts.dir",
+      "type": "java.lang.String",
+      "description": "Directory searched by agentspaces-run for bare script names.",
+      "defaultValue": "scripts/agentspaces"
+    },
+    {
+      "name": "grails.agentspaces.scripts.production",
+      "type": "java.lang.Boolean",
+      "description": "Permit agentspaces-run to execute in the production environment.",
+      "defaultValue": false
+    }
+  ]
+}

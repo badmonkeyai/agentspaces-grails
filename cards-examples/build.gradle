@@ -1,0 +1,11 @@
+plugins {
+    id 'groovy'
+    id 'java-library'
+    id 'org.apache.grails.gradle.grails-plugin'
+}
+
+dependencies {
+    implementation platform("org.apache.grails:grails-bom:${grailsVersion}")
+    api project(':agentspaces-grails-cards')
+    testImplementation 'org.spockframework:spock-core'
+}

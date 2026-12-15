@@ -1,0 +1,27 @@
+plugins {
+    id 'groovy'
+    id 'org.apache.grails.gradle.grails-web'
+}
+
+dependencies {
+    implementation platform("org.apache.grails:grails-bom:${grailsVersion}")
+
+    implementation project(':agentspaces-grails-cards')
+    implementation project(':agentspaces-grails-cards-examples')
+    implementation 'org.apache.grails:grails-core'
+    implementation 'org.apache.grails:grails-web-boot'
+    implementation 'org.apache.grails:grails-controllers'
+    implementation 'org.apache.grails:grails-url-mappings'
+    implementation 'org.apache.grails:grails-services'
+    implementation 'org.apache.grails:grails-converters'
+    implementation 'org.apache.grails:grails-events'
+    implementation 'org.apache.grails:grails-data-hibernate7'
+    implementation 'org.apache.grails:grails-logging'
+    implementation 'org.springframework.boot:spring-boot-starter-tomcat'
+    runtimeOnly 'com.h2database:h2'
+
+    integrationTestImplementation project(':agentspaces-grails-testing')
+    integrationTestImplementation 'org.spockframework:spock-core'
+    integrationTestImplementation 'org.spockframework:spock-spring'
+    integrationTestImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
